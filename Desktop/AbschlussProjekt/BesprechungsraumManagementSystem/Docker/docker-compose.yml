@@ -1,0 +1,15 @@
+﻿services:
+  postgres:
+    image: postgres:16
+    container_name: rms-postgres
+    environment:
+      POSTGRES_DB: besprechungsraum_db
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: appsecret
+      TZ: UTC
+    ports:
+      - "5434:5432"         # hôte:conteneur
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

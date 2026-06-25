@@ -1,0 +1,226 @@
+﻿*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --border: #e2e6ea;
+    --input-bg: #f7f8fa;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --accent: #2196f3;
+    --accent-dk: #1565c0;
+    --btn-bg: #111318;
+    --btn-hover: #2a2d36;
+    --radius: 10px;
+    --shadow: 0 4px 24px rgba(0,0,0,.08);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+}
+
+/* ── Brand ── */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.brand-logo {
+    width: 120px;
+    height: 56px;
+    /* espace réservé pour votre logo local */
+    /* Remplacez le src par le chemin de votre logo, ex: src="logo.png" */
+    object-fit: contain;
+    display: block;
+}
+
+/* Placeholder visible si l'image ne charge pas */
+.brand-logo-placeholder {
+    width: 120px;
+    height: 56px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .04em;
+}
+
+.brand h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--text);
+}
+
+.brand p {
+    font-size: .875rem;
+    color: var(--muted);
+}
+
+/* ── Card ── */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 36px 40px 32px;
+    width: 100%;
+    max-width: 560px;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.card-subtitle {
+    font-size: .83rem;
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+/* ── Form ── */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+label {
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.forgot {
+    font-size: .8rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s;
+}
+
+    .forgot:hover {
+        color: var(--accent-dk);
+    }
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .input-wrap .icon {
+        position: absolute;
+        left: 12px;
+        color: #9ca3af;
+        display: flex;
+        pointer-events: none;
+    }
+
+    .input-wrap input {
+        width: 100%;
+        background: var(--input-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px 40px 10px 38px;
+        font-size: .9rem;
+        font-family: inherit;
+        color: var(--text);
+        transition: border-color .2s, box-shadow .2s;
+        outline: none;
+    }
+
+        .input-wrap input::placeholder {
+            color: #b0b7c3;
+        }
+
+        .input-wrap input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(33,150,243,.12);
+        }
+
+.toggle-pw {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #9ca3af;
+    display: flex;
+    padding: 0;
+    transition: color .2s;
+}
+
+    .toggle-pw:hover {
+        color: var(--text);
+    }
+
+/* ── Button ── */
+.btn-signin {
+    width: 100%;
+    padding: 12px;
+    background: var(--btn-bg);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: .95rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: .01em;
+    transition: background .2s, transform .1s;
+    margin-top: 4px;
+}
+
+    .btn-signin:hover {
+        background: var(--btn-hover);
+    }
+
+    .btn-signin:active {
+        transform: scale(.99);
+    }
+
+/* ── Footer legal ── */
+.legal {
+    margin-top: 28px;
+    font-size: .75rem;
+    color: #9ca3af;
+    text-align: center;
+    line-height: 1.6;
+}
+
+    .legal a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+        .legal a:hover {
+            text-decoration: underline;
+        }
